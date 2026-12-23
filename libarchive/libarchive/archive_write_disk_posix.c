@@ -2382,7 +2382,7 @@ create_filesystem_object(struct archive_write_disk *a)
 	 * O_SEARCH needs read permission on Darling; O_SYMLINK does not and
 	 * does not follow a symlink either.
 	 */
-	dird = open(a->name, O_DIRECTORY | O_SYMLINK);
+	dird = open(sep == a->name ? "/" : a->name, O_DIRECTORY | O_SYMLINK);
 #else
 	dird = open(a->name,
 	    ((a->flags & ARCHIVE_EXTRACT_SECURE_SYMLINKS) ? O_NOFOLLOW_ANY : 0) |
